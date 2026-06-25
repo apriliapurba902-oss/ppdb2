@@ -101,14 +101,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/pendaftaran/{id}', [PendaftaranController::class, 'update'])
         ->name('pendaftaran.update')->middleware('ppdb.aktif');
 
-    /*
-    |----------------------------------------------------------------------
-    | UPLOAD BERKAS
-    | Belum daftar      → redirect ke form pendaftaran
-    | Sudah upload      → upload-berkas-locked.blade.php
-    | Belum upload      → upload_berkas.blade.php
-    |----------------------------------------------------------------------
-    */
+   
 
     Route::get('/upload-berkas', function () {
         $pendaftaran = Pendaftaran::where('user_id', auth()->id())
